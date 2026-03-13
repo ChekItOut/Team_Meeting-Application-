@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../screens/landing_screen.dart';
-import '../screens/login_screen.dart';
+
 import '../screens/main_screen.dart';
 import '../screens/role_detail_screen.dart';
 import '../models/role_data.dart';
@@ -9,8 +9,7 @@ import '../models/role_data.dart';
 /// GuideUs 앱 라우터 설정
 ///
 /// 라우트 구조:
-/// - /landing: 랜딩 페이지
-/// - /login: 로그인 페이지
+/// - /landing: 랜딩 페이지 (로그인 통합)
 /// - /main: 메인 페이지 (역할 선택)
 /// - /role/:roleId: 역할 상세 페이지
 class AppRouter {
@@ -32,21 +31,6 @@ class AppRouter {
             context: context,
             state: state,
             child: const LandingScreen(),
-          );
-        },
-      ),
-
-      // ============================================================
-      // LOGIN SCREEN (로그인 페이지)
-      // ============================================================
-      GoRoute(
-        path: '/login',
-        name: 'login',
-        pageBuilder: (context, state) {
-          return _buildPageWithTransition(
-            context: context,
-            state: state,
-            child: const LoginScreen(),
           );
         },
       ),
